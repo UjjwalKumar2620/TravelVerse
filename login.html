@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – TravelVerse</title>
+  <meta name="description" content="Log in to your TravelVerse account and continue your adventures." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">TravelVerse</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Welcome back...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <div class="auth-page page-transition">
+
+    <!-- Left Visual -->
+    <div class="auth-visual">
+      <div class="auth-float">🏔️</div>
+      <div class="auth-float">⛺</div>
+      <div class="auth-float">🔥</div>
+      <div class="auth-visual-content">
+        <a href="index.html" class="auth-logo">TravelVerse</a>
+        <div class="auth-visual-headline">
+          <h2>Welcome <span style="background:linear-gradient(135deg,#FF6B35,#FF2D8B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Back,</span> Explorer!</h2>
+          <p>Your upcoming trips, travel memories and personalised itineraries are waiting. Log in to continue.</p>
+        </div>
+        <div class="auth-visual-stats">
+          <div class="auth-stat">
+            <div class="auth-stat-num">🐯</div>
+            <div class="auth-stat-label">Corbett Open</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">✈️</div>
+            <div class="auth-stat-label">Plan Trips</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">📸</div>
+            <div class="auth-stat-label">Memories</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+        <h1>Welcome Back 👋</h1>
+        <p class="auth-subtitle">New to TravelVerse? <a href="signin.html">Create an account</a></p>
+
+        <!-- Google Login -->
+        <button class="google-btn" onclick="mockGoogleAuth()" id="google-login-btn">
+          <div class="google-icon">G</div>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider">or log in with email</div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+
+          <div class="form-group">
+            <label for="login-name">Full Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="login-name" class="form-control" placeholder="Arjun Sharma" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-phone">Mobile Number</label>
+            <div class="input-wrapper">
+              <input type="tel" id="login-phone" class="form-control" placeholder="+91 98765 43210" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="login-email" class="form-control" placeholder="you@email.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" id="login-submit-btn">
+            Log In &amp; Explore 🌍
+          </button>
+
+        </form>
+
+        <!-- Demo hint -->
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.2);border-radius:var(--radius-md);font-size:0.82rem;color:var(--text-muted);text-align:center;">
+          💡 <strong style="color:var(--tropical);">Demo Mode:</strong> Fill any name, mobile and email to continue
+        </div>
+
+        <p class="auth-terms" style="margin-top:1rem;">
+          By logging in, you agree to our <a href="#">Terms of Service</a>. Your data is always secure 🔒
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelVerse – Travel Beyond Limits 🌍</title>
+  <meta name="description" content="TravelVerse – India's coolest youth travel company. Affordable, fun, and adventurous group trips to the most stunning destinations. Book your next adventure today!" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body class="page-transition">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">TravelVerse</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Loading adventures...</div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Floating Background Elements -->
+  <div class="floating-elements" aria-hidden="true">
+    <span class="float-el" style="left:5%;top:20%;--duration:25s;--delay:0s;--tx:150px;--ty:-400px;">✈️</span>
+    <span class="float-el" style="left:80%;top:60%;--duration:30s;--delay:-8s;--tx:-200px;--ty:-350px;">🗺️</span>
+    <span class="float-el" style="left:40%;top:80%;--duration:22s;--delay:-4s;--tx:100px;--ty:-500px;">🧭</span>
+    <span class="float-el" style="left:90%;top:10%;--duration:28s;--delay:-12s;--tx:-250px;--ty:300px;">🌍</span>
+    <span class="float-el" style="left:15%;top:70%;--duration:20s;--delay:-6s;--tx:200px;--ty:-300px;">⛰️</span>
+    <span class="float-el" style="left:60%;top:30%;--duration:35s;--delay:-15s;--tx:-100px;--ty:400px;">🏕️</span>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" onclick="closeMobileNav()">Home</a>
+    <a href="#trips" onclick="closeMobileNav()">Trips</a>
+    <a href="#about" onclick="closeMobileNav()">About Us</a>
+    <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    <div class="mobile-actions">
+      <a href="signin.html" class="btn btn-outline">Sign In</a>
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </div>
+  </nav>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">TravelVerse</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="active" id="nav-home">Home</a>
+          <a href="#trips" id="nav-trips">Trips</a>
+          <a href="#about" id="nav-about">About Us</a>
+          <a href="#reviews" id="nav-reviews">Reviews</a>
+          <a href="#contact" id="nav-contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme"></button>
+          <a href="signin.html" class="btn btn-outline btn-sm hide-mobile">Sign In</a>
+          <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+          <button class="hamburger hide-desktop" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container" style="position:relative;z-index:2;width:100%;">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>✈️</span>
+          <span>India's Coolest Youth Travel Brand</span>
+        </div>
+        <h1 class="display-xl hero-title">
+          Travel<br/>
+          <span class="line2 text-gradient">Beyond Limits</span>
+          <span style="display:inline-block;margin-left:0.2em;">🌍</span>
+        </h1>
+        <p class="hero-subtitle">
+          Handcrafted adventures for the restless soul. Affordable group trips, 
+          premium experiences, unforgettable memories — made for Gen-Z explorers.
+        </p>
+        <div class="hero-ctas">
+          <a href="#trips" class="btn btn-primary btn-lg">
+            <span>🔥</span> Explore Trips
+          </a>
+          <a href="login.html" class="btn btn-outline btn-lg">
+            <span>✨</span> Join TravelVerse
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">2K+</span>
+            <span class="hero-stat-label">Happy Travelers</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">15+</span>
+            <span class="hero-stat-label">Destinations</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">4.9★</span>
+            <span class="hero-stat-label">Avg Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Card -->
+    <div class="hero-floating-card glass-card" aria-hidden="true">
+      <div class="hfc-title">🔥 TRENDING NOW</div>
+      <a href="trip-jim-corbett.html" class="hfc-trip">
+        <span class="hfc-trip-emoji">🐯</span>
+        <div class="hfc-trip-info">
+          <span class="hfc-trip-name">Jim Corbett</span>
+          <span class="hfc-trip-price">From ₹5,500</span>
+        </div>
+      </a>
+      <div class="hfc-trip" style="opacity:0.5;cursor:default;">
+        <span class="hfc-trip-emoji">🏔️</span>
+        <div class="hfc-trip-info">
+          <span class="hfc-trip-name">McLeodganj</span>
+          <span class="hfc-trip-price">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll" onclick="document.getElementById('trips').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TRIPS CAROUSEL SECTION -->
+  <section class="carousel-section" id="trips">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">🌏 Our Trips</span>
+        <h2>Adventure Awaits <span class="text-gradient">You</span></h2>
+        <p>From wild safaris to mountain escapes — each trip is curated for maximum fun and memories.</p>
+      </div>
+
+      <div class="carousel-wrapper">
+        <div class="carousel-track" id="carousel-track">
+
+          <!-- Slide 1: Jim Corbett (LIVE) -->
+          <div class="carousel-slide">
+            <img src="assets/corbett_hero.png" alt="Jim Corbett National Park" loading="lazy" />
+            <div class="carousel-overlay">
+              <div class="carousel-content">
+                <div class="badge badge-live">🟢 Live Trip</div>
+                <h3>Jim Corbett 🐯</h3>
+                <div class="trip-meta">
+                  <span class="trip-meta-tag">📍 Delhi → Corbett → Delhi</span>
+                  <span class="trip-meta-tag">🌙 1N / 2D</span>
+                  <span class="trip-meta-tag">🏕️ Resort Stay</span>
+                </div>
+                <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;margin-bottom:1.5rem;max-width:450px;">
+                  Jeep Safari · Corbett Falls · Garjia Temple · DJ Night · Bonfire 🔥
+                </p>
+                <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                  <a href="trip-jim-corbett.html" class="btn btn-primary btn-lg">View Trip Details →</a>
+                  <span style="color:rgba(255,255,255,0.6);font-size:0.9rem;">From <strong style="color:#FF6B35;">₹5,500</strong> / person</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: McLeodganj (Coming Soon) -->
+          <div class="carousel-slide coming-soon">
+            <img src="assets/mcleodganj_hero.png" alt="McLeodganj" loading="lazy" />
+            <div class="coming-soon-overlay">
+              <div class="badge badge-soon" style="font-size:0.9rem;padding:0.6rem 1.5rem;">🔒 Coming Soon</div>
+              <h3>McLeodganj 🏔️</h3>
+              <p style="color:rgba(255,255,255,0.5);">Get ready for the mountains...</p>
+            </div>
+          </div>
+
+          <!-- Slide 3: Shimla (Coming Soon) -->
+          <div class="carousel-slide coming-soon">
+            <img src="assets/shimla_hero.png" alt="Shimla" loading="lazy" />
+            <div class="coming-soon-overlay">
+              <div class="badge badge-soon" style="font-size:0.9rem;padding:0.6rem 1.5rem;">🔒 Coming Soon</div>
+              <h3>Shimla ❄️</h3>
+              <p style="color:rgba(255,255,255,0.5);">Snow-capped magic incoming...</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prev-slide" aria-label="Previous slide">‹</button>
+        <div class="carousel-dots" id="carousel-dots">
+          <div class="carousel-dot active" data-slide="0"></div>
+          <div class="carousel-dot" data-slide="1"></div>
+          <div class="carousel-dot" data-slide="2"></div>
+        </div>
+        <button class="carousel-btn" id="next-slide" aria-label="Next slide">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">💬 Testimonials</span>
+        <h2>What Our <span class="text-gradient">Travelers</span> Say</h2>
+        <p>Real stories from real adventurers who've experienced the TravelVerse magic.</p>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card glass-card reveal stagger-1">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Arjun&backgroundColor=FF6B35" alt="Arjun S." class="reviewer-avatar" style="background:#FF6B35;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Arjun Sharma</div>
+              <div class="reviewer-trip">Jim Corbett Trip ✈️</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">Best college trip I've ever been on! The entire experience was perfectly organised — from the resort to the jeep safari. The bonfire night was absolutely insane 🔥</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">March 2024</span>
+          </div>
+        </div>
+
+        <div class="review-card glass-card reveal stagger-2">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya&backgroundColor=00C896" alt="Priya K." class="reviewer-avatar" style="background:#00C896;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Priya Kapoor</div>
+              <div class="reviewer-trip">Kasol Backpacker 🏔️</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">Everything felt so premium yet affordable. The vibe was exactly what they promised — funky, chill, and adventurous. I've already recommended TravelVerse to everyone I know! 🙌</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Feb 2024</span>
+          </div>
+        </div>
+
+        <div class="review-card glass-card reveal stagger-3">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul&backgroundColor=FF2D8B" alt="Rahul M." class="reviewer-avatar" style="background:#FF2D8B;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Rahul Mehta</div>
+              <div class="reviewer-trip">Manali Trip 🗻</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">The Manali trip was out of this world. Camping at 3000m, guitar sessions by the river, snow fights at Rohtang — this is what 20s should feel like. Pure magic! ✨</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Jan 2024</span>
+          </div>
+        </div>
+
+        <div class="review-card glass-card reveal stagger-1">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Neha&backgroundColor=FFD700" alt="Neha R." class="reviewer-avatar" style="background:#FFD700;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Neha Rawat</div>
+              <div class="reviewer-trip">Rishikesh Trip 🌊</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">White water rafting, bungee jumping, evening aarti — Rishikesh with TravelVerse was a spiritual yet super fun experience. The group was amazing! Will definitely go again 💯</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Dec 2023</span>
+          </div>
+        </div>
+
+        <div class="review-card glass-card reveal stagger-2">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram&backgroundColor=00D4FF" alt="Vikram P." class="reviewer-avatar" style="background:#00D4FF;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Vikram Patel</div>
+              <div class="reviewer-trip">Nainital Trip 🚣</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">Nainital sunset from the boat — that moment is stuck in my heart forever. TravelVerse picks the most Instagram-worthy spots without being cheesy. Absolutely worth it! 🌅</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Nov 2023</span>
+          </div>
+        </div>
+
+        <div class="review-card glass-card reveal stagger-3">
+          <div class="review-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Simran&backgroundColor=FF6B35" alt="Simran K." class="reviewer-avatar" style="background:#FF6B35;" />
+            <div class="reviewer-info">
+              <div class="reviewer-name">Simran Kaur</div>
+              <div class="reviewer-trip">Kasol Trip 🏕️</div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-quote-icon">"</div>
+          </div>
+          <p class="review-text">Safety was never a concern and that says a lot for a solo girl traveler. The team was professional, the vibe was perfect, and Kasol was breathtaking. 10/10 recommend! 🌸</p>
+          <div class="review-footer">
+            <div class="verified-badge">✅ Verified Traveler</div>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Oct 2023</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PAST TRIPS SECTION -->
+  <section class="past-trips-section" id="memories">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">📸 Travel Memories</span>
+        <h2>Our Travel <span class="text-gradient">Memories</span> ✈️</h2>
+        <p>Relive the adventures that created lifelong friendships and unforgettable stories.</p>
+      </div>
+
+      <div class="past-trips-grid">
+
+        <div class="past-trip-card reveal stagger-1" onclick="openGallery('nainital')" tabindex="0" role="button" aria-label="View Nainital trip gallery">
+          <img src="assets/nainital.png" alt="Nainital" />
+          <div class="past-trip-overlay">
+            <div class="past-trip-name">Nainital 🚣</div>
+            <div class="past-trip-highlights">
+              <span class="highlight-tag">Naini Lake</span>
+              <span class="highlight-tag">Boat Ride</span>
+              <span class="highlight-tag">Snow View Point</span>
+              <span class="highlight-tag">Mall Road</span>
+            </div>
+            <div class="past-trip-view-btn">📸 View Memories →</div>
+          </div>
+        </div>
+
+        <div class="past-trip-card reveal stagger-2" onclick="openGallery('manali')" tabindex="0" role="button" aria-label="View Manali trip gallery">
+          <img src="assets/manali.png" alt="Manali" />
+          <div class="past-trip-overlay">
+            <div class="past-trip-name">Manali 🏔️</div>
+            <div class="past-trip-highlights">
+              <span class="highlight-tag">Rohtang Pass</span>
+              <span class="highlight-tag">Camping</span>
+              <span class="highlight-tag">Solang Valley</span>
+              <span class="highlight-tag">Bonfire</span>
+            </div>
+            <div class="past-trip-view-btn">📸 View Memories →</div>
+          </div>
+        </div>
+
+        <div class="past-trip-card reveal stagger-3" onclick="openGallery('rishikesh')" tabindex="0" role="button" aria-label="View Rishikesh trip gallery">
+          <img src="assets/rishikesh.png" alt="Rishikesh" />
+          <div class="past-trip-overlay">
+            <div class="past-trip-name">Rishikesh 🌊</div>
+            <div class="past-trip-highlights">
+              <span class="highlight-tag">River Rafting</span>
+              <span class="highlight-tag">Bungee Jump</span>
+              <span class="highlight-tag">Laxman Jhula</span>
+              <span class="highlight-tag">Ganga Aarti</span>
+            </div>
+            <div class="past-trip-view-btn">📸 View Memories →</div>
+          </div>
+        </div>
+
+        <div class="past-trip-card reveal stagger-4" onclick="openGallery('kasol')" tabindex="0" role="button" aria-label="View Kasol trip gallery">
+          <img src="assets/kasol.png" alt="Kasol" />
+          <div class="past-trip-overlay">
+            <div class="past-trip-name">Kasol 🏕️</div>
+            <div class="past-trip-highlights">
+              <span class="highlight-tag">Parvati Valley</span>
+              <span class="highlight-tag">Kheerganga Trek</span>
+              <span class="highlight-tag">Campfire</span>
+              <span class="highlight-tag">Guitar Nights</span>
+            </div>
+            <div class="past-trip-view-btn">📸 View Memories →</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY POPUP -->
+  <div class="gallery-popup" id="gallery-popup" role="dialog" aria-modal="true" aria-label="Trip gallery">
+    <div class="gallery-popup-header">
+      <h3 id="gallery-popup-title">Trip Memories</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeGallery()" aria-label="Close gallery">✕ Close</button>
+    </div>
+    <div class="gallery-popup-grid" id="gallery-popup-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ABOUT US SECTION -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal-left">
+          <span class="eyebrow">🌟 Our Story</span>
+          <h2>We're Not Just a Travel Agency — We're <span class="text-gradient">Your Tribe</span></h2>
+          <p>TravelVerse was born from a simple idea: travel should be exciting, affordable, and safe for young Indians. We're a youth-first travel company that believes every 20-something deserves to see the world without breaking the bank.</p>
+          <p>From wild safaris to Himalayan camps, we curate every trip for maximum fun, safety, and memories. Because the best stories start with "We were supposed to just go for a weekend..."</p>
+
+          <div class="about-stats">
+            <div class="about-stat glass-card">
+              <div class="about-stat-num text-gradient">2K+</div>
+              <div class="about-stat-label">Travelers</div>
+            </div>
+            <div class="about-stat glass-card">
+              <div class="about-stat-num text-gradient-tropical">50+</div>
+              <div class="about-stat-label">Trips Done</div>
+            </div>
+            <div class="about-stat glass-card">
+              <div class="about-stat-num text-gradient-gold">4.9★</div>
+              <div class="about-stat-label">Rating</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="login.html" class="btn btn-primary">Join the Tribe 🚀</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="value-cards reveal-right">
+          <div class="value-card glass-card">
+            <span class="value-icon">🛡️</span>
+            <h4>100% Safe Trips</h4>
+            <p>All trips are professionally planned with safety protocols, verified accommodations, and 24/7 support.</p>
+          </div>
+          <div class="value-card glass-card">
+            <span class="value-icon">💰</span>
+            <h4>Student-Friendly Pricing</h4>
+            <p>We believe adventures shouldn't cost a fortune. Every trip is priced to be genuinely affordable.</p>
+          </div>
+          <div class="value-card glass-card">
+            <span class="value-icon">👑</span>
+            <h4>Premium Experience</h4>
+            <p>Quality resorts, curated activities, and Instagram-worthy moments at every single destination.</p>
+          </div>
+          <div class="value-card glass-card">
+            <span class="value-icon">🎉</span>
+            <h4>Pure Fun Vibes</h4>
+            <p>DJ nights, bonfires, group games, hiking, food adventures — we make every moment count!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">TravelVerse</div>
+          <p>India's coolest youth travel company. We create group trips that are affordable, safe, fun, and absolutely unforgettable. Your next adventure starts here.</p>
+          <div class="social-links">
+            <div class="social-link" title="Instagram" aria-label="Instagram">📸</div>
+            <div class="social-link" title="WhatsApp" aria-label="WhatsApp">💬</div>
+            <div class="social-link" title="YouTube" aria-label="YouTube">🎥</div>
+            <div class="social-link" title="Twitter/X" aria-label="Twitter">🐦</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="#trips">✈️ Trips</a></li>
+            <li><a href="#about">👋 About Us</a></li>
+            <li><a href="#reviews">💬 Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="trip-jim-corbett.html">🐯 Jim Corbett</a></li>
+            <li><a href="#">🏔️ McLeodganj</a></li>
+            <li><a href="#">❄️ Shimla</a></li>
+            <li><a href="#">🌊 Rishikesh</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@travelverse.in">📧 hello@travelverse.in</a></li>
+            <li><a href="tel:+919999999999">📞 +91 99999 99999</a></li>
+            <li><a href="#">📍 New Delhi, India</a></li>
+            <li><a href="#">💬 WhatsApp Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 TravelVerse. Made with ❤️ for adventurers.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button class="close-lb" onclick="closeLightbox()" aria-label="Close image">✕</button>
+    <img id="lightbox-img" src="" alt="Gallery Image" />
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

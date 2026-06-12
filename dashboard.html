@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – TravelVerse</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">TravelVerse</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Preparing your dashboard...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-logo">
+        <a href="dashboard.html">TravelVerse</a>
+        <p>TRAVELER DASHBOARD</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="dashboard.html" class="sidebar-link active" id="nav-home">
+          <span class="sidebar-icon">🏠</span> Dashboard
+        </a>
+        <a href="dashboard-trips.html" class="sidebar-link" id="nav-trips">
+          <span class="sidebar-icon">✈️</span> Trips
+          <span class="sidebar-badge">1 Live</span>
+        </a>
+        <a href="dashboard-planner.html" class="sidebar-link" id="nav-planner">
+          <span class="sidebar-icon">🗺️</span> Plan Your Journey
+        </a>
+
+        <div class="sidebar-section-label">History</div>
+        <a href="dashboard-past.html" class="sidebar-link" id="nav-past">
+          <span class="sidebar-icon">📸</span> Past Trips
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="dashboard-settings.html" class="sidebar-link" id="nav-settings">
+          <span class="sidebar-icon">⚙️</span> Settings
+        </a>
+        <a href="index.html" class="sidebar-link">
+          <span class="sidebar-icon">🌐</span> Public Site
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">AS</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-user-name">Arjun Sharma</div>
+          <div class="sidebar-user-role">Explorer</div>
+        </div>
+        <div class="sidebar-logout" onclick="logoutUser()" title="Logout" role="button" tabindex="0">🚪</div>
+      </div>
+    </aside>
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- Top Bar -->
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <div class="dash-menu-btn" onclick="toggleSidebar()" aria-label="Toggle sidebar" role="button" tabindex="0">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="page-title">Dashboard 🏠</div>
+        </div>
+        <div class="dash-topbar-right">
+          <div class="dash-search" onclick="showToast('Search coming soon! 🔍','success',2000)">
+            🔍 Search trips...
+          </div>
+          <div class="notif-btn" onclick="showToast('No new notifications 📭','success',2000)" title="Notifications">
+            🔔 <span class="notif-dot"></span>
+          </div>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="dash-content">
+
+        <!-- Welcome Banner -->
+        <div class="dash-welcome reveal">
+          <div class="welcome-eyebrow">Good to see you! 👋</div>
+          <h2 class="welcome-title">Welcome back, <span id="welcome-name" class="text-gradient">Explorer</span>! 🌍</h2>
+          <p class="welcome-subtitle">Ready for your next adventure? Your Jim Corbett trip is coming up! 🐯</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="dashboard-trips.html" class="btn btn-primary">🔥 View Trips</a>
+            <a href="dashboard-planner.html" class="btn btn-outline">✈️ Plan a Journey</a>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+          <div class="stat-card glass-card reveal stagger-1">
+            <span class="stat-icon">✈️</span>
+            <div class="stat-val text-gradient">4</div>
+            <div class="stat-label">Trips Completed</div>
+            <div class="stat-change">↑ +1 this year</div>
+          </div>
+          <div class="stat-card glass-card reveal stagger-2">
+            <span class="stat-icon">🗺️</span>
+            <div class="stat-val text-gradient-tropical">4</div>
+            <div class="stat-label">Places Visited</div>
+            <div class="stat-change">↑ India Explorer</div>
+          </div>
+          <div class="stat-card glass-card reveal stagger-3">
+            <span class="stat-icon">⭐</span>
+            <div class="stat-val text-gradient-gold">5.0</div>
+            <div class="stat-label">Avg Trip Rating</div>
+            <div class="stat-change">↑ Perfect score!</div>
+          </div>
+          <div class="stat-card glass-card reveal stagger-4">
+            <span class="stat-icon">🔥</span>
+            <div class="stat-val" style="background:var(--grad-sunset);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">1</div>
+            <div class="stat-label">Upcoming Trip</div>
+            <div class="stat-change">Jim Corbett 🐯</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Trip -->
+        <div style="margin-bottom:2.5rem;">
+          <h2 class="trips-section-title reveal">
+            <span>🎯</span> Upcoming Trip
+          </h2>
+          <div class="glass-card reveal" style="padding:0;overflow:hidden;border-radius:var(--radius-xl);display:grid;grid-template-columns:1fr 1.5fr;max-width:700px;">
+            <div style="overflow:hidden;">
+              <img src="assets/corbett_hero.png" alt="Jim Corbett" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div style="padding:1.75rem;display:flex;flex-direction:column;justify-content:center;">
+              <div class="badge badge-live" style="display:inline-flex;width:fit-content;margin-bottom:0.75rem;">🟢 Confirmed</div>
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:0.5rem;">Jim Corbett 🐯</h3>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.25rem;">
+                <div style="font-size:0.85rem;color:var(--text-secondary);">📅 Upcoming Weekend</div>
+                <div style="font-size:0.85rem;color:var(--text-secondary);">🏕️ Package: 3 Star Resort</div>
+                <div style="font-size:0.85rem;color:var(--sunset);font-weight:700;">₹6,500 / person</div>
+              </div>
+              <a href="trip-jim-corbett.html" class="btn btn-primary btn-sm">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Spots -->
+        <div>
+          <h2 class="trips-section-title reveal">
+            <span>🌟</span> Explore More Destinations
+          </h2>
+          <div class="recommended-grid">
+            <div class="rec-card glass-card reveal stagger-1" onclick="window.location.href='dashboard-trips.html'">
+              <div class="rec-card-img"><img src="assets/shimla_hero.png" alt="Shimla" loading="lazy" /></div>
+              <div class="rec-card-body">
+                <div class="rec-card-name">Shimla ❄️</div>
+                <div class="rec-card-info">Coming Soon • Hills & Snow</div>
+              </div>
+            </div>
+            <div class="rec-card glass-card reveal stagger-2" onclick="window.location.href='dashboard-trips.html'">
+              <div class="rec-card-img"><img src="assets/mcleodganj_hero.png" alt="McLeodganj" loading="lazy" /></div>
+              <div class="rec-card-body">
+                <div class="rec-card-name">McLeodganj 🏔️</div>
+                <div class="rec-card-info">Coming Soon • Mountains & Culture</div>
+              </div>
+            </div>
+            <div class="rec-card glass-card reveal stagger-3" onclick="window.location.href='dashboard-past.html'">
+              <div class="rec-card-img"><img src="assets/rishikesh.png" alt="Rishikesh" loading="lazy" /></div>
+              <div class="rec-card-body">
+                <div class="rec-card-name">Rishikesh 🌊</div>
+                <div class="rec-card-info">Past Trip • Adventure</div>
+              </div>
+            </div>
+            <div class="rec-card glass-card reveal stagger-4" onclick="window.location.href='dashboard-past.html'">
+              <div class="rec-card-img"><img src="assets/kasol.png" alt="Kasol" loading="lazy" /></div>
+              <div class="rec-card-body">
+                <div class="rec-card-name">Kasol 🏕️</div>
+                <div class="rec-card-info">Past Trip • Nature & Chill</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Travel Quotes -->
+        <div class="glass-card reveal" style="padding:2.5rem;text-align:center;margin-top:2rem;background:linear-gradient(135deg,rgba(255,107,53,0.08),rgba(255,45,139,0.05));">
+          <div style="font-size:3rem;margin-bottom:1rem;">🌍</div>
+          <blockquote style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:-0.5px;margin-bottom:0.75rem;">
+            "Not all those who wander are lost."
+          </blockquote>
+          <cite style="font-size:0.85rem;color:var(--text-muted);">— J.R.R. Tolkien</cite>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

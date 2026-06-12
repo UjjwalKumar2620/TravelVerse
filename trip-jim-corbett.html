@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jim Corbett Trip – TravelVerse 🐯</title>
+  <meta name="description" content="Experience the wild beauty of Jim Corbett National Park. 1 Night / 2 Days of pure adventure — Jeep Safari, Corbett Falls, DJ Night & Bonfire. From ₹5,500." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/trip.css" />
+</head>
+<body class="page-transition">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">TravelVerse</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Loading adventure...</div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Floating elements -->
+  <div class="floating-elements" aria-hidden="true">
+    <span class="float-el" style="left:5%;top:20%;--duration:25s;--delay:0s;--tx:150px;--ty:-400px;">🐯</span>
+    <span class="float-el" style="left:85%;top:40%;--duration:30s;--delay:-8s;--tx:-200px;--ty:-350px;">🌿</span>
+    <span class="float-el" style="left:50%;top:80%;--duration:22s;--delay:-4s;--tx:100px;--ty:-500px;">🦅</span>
+  </div>
+
+  <!-- Sticky Book Bar -->
+  <div class="sticky-book-bar" id="sticky-bar">
+    <div class="container">
+      <div class="sticky-inner">
+        <div class="sticky-trip-name">Jim Corbett Adventure 🐯</div>
+        <div class="sticky-price">
+          <span class="from">From</span>
+          <span class="amount">₹5,500</span>
+          <span class="from">/person</span>
+        </div>
+        <div class="sticky-actions">
+          <button class="btn btn-outline btn-sm" onclick="window.history.back()">← Back</button>
+          <button class="btn btn-primary btn-sm" onclick="openBookingModal()">Book Now 🚀</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back link -->
+  <div style="position:fixed;top:1.5rem;left:1.5rem;z-index:999;">
+    <a href="index.html" class="btn btn-outline btn-sm" style="backdrop-filter:blur(10px);">← Home</a>
+  </div>
+
+  <!-- Theme toggle -->
+  <div style="position:fixed;top:1.5rem;right:1.5rem;z-index:999;display:flex;gap:0.75rem;align-items:center;">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+    <a href="login.html" class="btn btn-primary btn-sm">Book Now 🚀</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="trip-hero">
+    <div class="trip-hero-bg" id="trip-hero-bg"></div>
+    <div class="container">
+      <div class="trip-hero-content">
+        <div class="trip-hero-top">
+          <div class="trip-title-group">
+            <div class="badge badge-live" style="margin-bottom:0.75rem;">🟢 Live Trip – Booking Open</div>
+            <h1>Jim Corbett <span style="font-size:0.7em;">🐯</span></h1>
+            <div class="trip-route">📍 Delhi → Jim Corbett → Delhi &nbsp;·&nbsp; 🌙 1 Night / 2 Days</div>
+          </div>
+        </div>
+        <div class="trip-quick-info">
+          <div class="tqi-item">
+            <span class="tqi-icon">🏕️</span>
+            <div><div class="tqi-label">Stay</div><div class="tqi-val">Resort</div></div>
+          </div>
+          <div class="tqi-item">
+            <span class="tqi-icon">🚙</span>
+            <div><div class="tqi-label">Safari</div><div class="tqi-val">Jeep</div></div>
+          </div>
+          <div class="tqi-item">
+            <span class="tqi-icon">🎉</span>
+            <div><div class="tqi-label">Night</div><div class="tqi-val">DJ + Bonfire</div></div>
+          </div>
+          <div class="tqi-item">
+            <span class="tqi-icon">👥</span>
+            <div><div class="tqi-label">Group</div><div class="tqi-val">15-40 pax</div></div>
+          </div>
+          <div class="tqi-item">
+            <span class="tqi-icon">🛡️</span>
+            <div><div class="tqi-label">Safety</div><div class="tqi-val">100% Verified</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIP BODY -->
+  <div class="trip-body">
+    <div class="container">
+      <div class="trip-layout">
+
+        <!-- LEFT: Main Content -->
+        <div class="trip-main-content">
+
+          <!-- Highlights -->
+          <div class="trip-highlights reveal">
+            <h2>Trip Highlights ✨</h2>
+            <div class="highlights-grid">
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🚙</span><span class="highlight-text">Exciting Jeep Safari</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">💦</span><span class="highlight-text">Corbett Falls Visit</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🛕</span><span class="highlight-text">Garjia Devi Temple</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🎵</span><span class="highlight-text">DJ Night Extravaganza</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🔥</span><span class="highlight-text">Midnight Bonfire</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🏊</span><span class="highlight-text">Pool + Games</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🍽️</span><span class="highlight-text">All Meals Included</span></div>
+              <div class="highlight-item glass-card"><span class="highlight-emoji">🌅</span><span class="highlight-text">Jungle Sunrise</span></div>
+            </div>
+          </div>
+
+          <!-- Itinerary -->
+          <div class="itinerary-section reveal">
+            <h2>Day-wise Itinerary 🗓️</h2>
+
+            <!-- Day 1 -->
+            <div class="itinerary-day glass-card open" id="day-1">
+              <div class="itinerary-day-header" onclick="toggleDay('day-1')">
+                <div class="day-header-left">
+                  <div class="day-number">1</div>
+                  <div>
+                    <div class="day-title">Delhi to Jim Corbett</div>
+                    <div class="day-subtitle">Departure · Adventure begins! 🚀</div>
+                  </div>
+                </div>
+                <div class="day-toggle">+</div>
+              </div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-day-inner">
+                  <div class="itinerary-item">
+                    <div class="item-time">5:00 AM</div>
+                    <div class="item-info"><h4>🚌 Departure from Delhi</h4><p>Meet at the designated pickup point, board the bus</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">8:30 AM</div>
+                    <div class="item-info"><h4>☕ Breakfast Stop</h4><p>Hot breakfast at a highway dhaba en route</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">12:00 PM</div>
+                    <div class="item-info"><h4>🏕️ Resort Check-in</h4><p>Freshen up, explore resort facilities</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">1:30 PM</div>
+                    <div class="item-info"><h4>🍛 Lunch at Resort</h4><p>Buffet lunch with local Kumaoni flavors</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">3:30 PM</div>
+                    <div class="item-info"><h4>💦 Corbett Falls</h4><p>Visit the stunning waterfall, photography, nature walk</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">5:30 PM</div>
+                    <div class="item-info"><h4>🛕 Garjia Devi Temple</h4><p>Visit the iconic riverside temple, seek blessings</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">8:00 PM</div>
+                    <div class="item-info"><h4>🍽️ Dinner</h4><p>Poolside dinner at the resort</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">9:00 PM</div>
+                    <div class="item-info"><h4>🔥 Bonfire + DJ Night</h4><p>Party under the stars — music, dancing, games until midnight!</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="itinerary-day glass-card" id="day-2">
+              <div class="itinerary-day-header" onclick="toggleDay('day-2')">
+                <div class="day-header-left">
+                  <div class="day-number">2</div>
+                  <div>
+                    <div class="day-title">Safari & Departure</div>
+                    <div class="day-subtitle">Wild encounters · Safe return home 🐯</div>
+                  </div>
+                </div>
+                <div class="day-toggle">+</div>
+              </div>
+              <div class="itinerary-day-body">
+                <div class="itinerary-day-inner">
+                  <div class="itinerary-item">
+                    <div class="item-time">7:00 AM</div>
+                    <div class="item-info"><h4>☕ Morning Breakfast</h4><p>Early morning breakfast, pack your bags</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">8:00 AM</div>
+                    <div class="item-info"><h4>🏊 Pool + Free Time</h4><p>Enjoy the pool, relax, pack your bags</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">11:00 AM</div>
+                    <div class="item-info"><h4>🏕️ Resort Check-out</h4><p>Check-out formalities, store luggage</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">12:00 PM</div>
+                    <div class="item-info"><h4>🚙 Jungle Jeep Safari</h4><p>Thrilling ride through the core jungle zone — spot tigers, elephants, leopards!</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">3:00 PM</div>
+                    <div class="item-info"><h4>🚌 Departure for Delhi</h4><p>Board the bus back, snacks provided</p></div>
+                  </div>
+                  <div class="itinerary-item">
+                    <div class="item-time">8:00 PM</div>
+                    <div class="item-info"><h4>🏠 Arrival in Delhi</h4><p>Safe return, memories forever! ✨</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div class="trip-gallery reveal">
+            <h2>Trip Gallery 📸</h2>
+            <div class="gallery-grid">
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/corbett_hero.png" alt="Jim Corbett Safari" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/corbett_falls.png" alt="Corbett Falls" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/manali.png" alt="Resort Stay" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/kasol.png" alt="Bonfire Night" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/rishikesh.png" alt="Group Adventures" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+              <div class="gallery-img" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="assets/nainital.png" alt="Nature Views" loading="lazy" />
+                <div class="gallery-img-overlay">🔍</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="trip-faq reveal">
+            <h2>Frequently Asked Questions ❓</h2>
+
+            <div class="faq-item glass-card" id="faq-1">
+              <div class="faq-question" onclick="toggleFaq('faq-1')">
+                What is included in the package price?
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">The package includes: return AC transport from Delhi, resort accommodation (as per package), all meals (breakfast, lunch, dinner), Corbett Falls visit, Garjia Temple visit, Jeep Safari, DJ Night & Bonfire, and our dedicated trip coordinator throughout the journey.</div>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card" id="faq-2">
+              <div class="faq-question" onclick="toggleFaq('faq-2')">
+                What is the group size for this trip?
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">We typically run trips in groups of 15-40 people. This ensures a fun, social atmosphere while keeping the group manageable. You'll meet amazing like-minded travelers from Delhi and nearby cities!</div>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card" id="faq-3">
+              <div class="faq-question" onclick="toggleFaq('faq-3')">
+                Is it safe for solo travelers, especially women?
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Absolutely! We have many solo travelers and women travelers on every trip. Our team maintains a strict code of conduct. We have dedicated female coordinators on all trips and 24/7 emergency support. Safety is our #1 priority.</div>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card" id="faq-4">
+              <div class="faq-question" onclick="toggleFaq('faq-4')">
+                What is the cancellation policy?
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Cancel 15+ days before departure: 80% refund. Cancel 7-15 days before: 50% refund. Cancel within 7 days: No refund. We recommend booking travel insurance. In case of TravelVerse cancellation (rare but possible due to natural events), full refund is provided.</div>
+              </div>
+            </div>
+
+            <div class="faq-item glass-card" id="faq-5">
+              <div class="faq-question" onclick="toggleFaq('faq-5')">
+                Can I upgrade or downgrade my package after booking?
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Yes, you can upgrade your package up to 7 days before departure (subject to availability). Downgrade requests are accepted up to 15 days before departure. Simply WhatsApp us with your booking ID and desired package.</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Pricing Sidebar -->
+        <div class="pricing-sidebar">
+          <div class="glass-card-dark" style="padding:2rem;border-radius:var(--radius-xl);">
+            <div class="pricing-title">Choose Your Package 🎯</div>
+            <div class="pricing-cards">
+
+              <div class="pricing-card glass-card" id="pkg-deluxe" onclick="selectPackage('deluxe', this)">
+                <div class="pricing-card-header">
+                  <div class="pricing-card-title">🏕️ Deluxe</div>
+                  <div class="pricing-card-badge badge-new" style="background:rgba(0,200,150,0.15);color:var(--tropical);border:1px solid rgba(0,200,150,0.3);font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:var(--radius-full);font-weight:700;">BUDGET</div>
+                </div>
+                <div class="pricing-price text-gradient">₹5,500</div>
+                <div class="pricing-per">per person</div>
+                <div class="pricing-features">
+                  <div class="pricing-feature"><span class="check">✓</span> Deluxe Cottage Stay</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Meals Included</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Jeep Safari</div>
+                  <div class="pricing-feature"><span class="check">✓</span> DJ Night + Bonfire</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Activities</div>
+                </div>
+              </div>
+
+              <div class="pricing-card glass-card selected featured" id="pkg-3star" onclick="selectPackage('3star', this)">
+                <div class="pricing-card-header">
+                  <div class="pricing-card-title">⭐ 3 Star</div>
+                  <div class="pricing-card-badge" style="background:rgba(255,215,0,0.2);color:var(--neon-yellow);border:1px solid rgba(255,215,0,0.4);font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:var(--radius-full);font-weight:700;">POPULAR</div>
+                </div>
+                <div class="pricing-price text-gradient">₹6,500</div>
+                <div class="pricing-per">per person</div>
+                <div class="pricing-features">
+                  <div class="pricing-feature"><span class="check">✓</span> 3-Star Resort Room</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Meals + Snacks</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Jeep Safari</div>
+                  <div class="pricing-feature"><span class="check">✓</span> DJ Night + Bonfire</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Pool Access</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Activities</div>
+                </div>
+              </div>
+
+              <div class="pricing-card glass-card" id="pkg-4star" onclick="selectPackage('4star', this)">
+                <div class="pricing-card-header">
+                  <div class="pricing-card-title">💎 4 Star</div>
+                  <div class="pricing-card-badge badge-live" style="font-size:0.68rem;padding:0.2rem 0.6rem;">PREMIUM</div>
+                </div>
+                <div class="pricing-price text-gradient">₹7,500</div>
+                <div class="pricing-per">per person</div>
+                <div class="pricing-features">
+                  <div class="pricing-feature"><span class="check">✓</span> Luxury 4-Star Room</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Meals + Mini-bar</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Private Jeep Safari</div>
+                  <div class="pricing-feature"><span class="check">✓</span> DJ Night + Bonfire</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Spa Access + Pool</div>
+                  <div class="pricing-feature"><span class="check">✓</span> Priority Boarding</div>
+                  <div class="pricing-feature"><span class="check">✓</span> All Activities</div>
+                </div>
+              </div>
+
+            </div>
+
+            <button class="book-now-btn" onclick="openBookingModal()">
+              🚀 Book Now – Limited Seats!
+            </button>
+
+            <div class="trust-badges">
+              <div class="trust-badge">🔒 Secure Payment</div>
+              <div class="trust-badge">✅ Verified Trips</div>
+              <div class="trust-badge">💯 Safe Travel</div>
+            </div>
+
+            <!-- Urgency -->
+            <div style="margin-top:1.25rem;padding:1rem;background:rgba(255,45,139,0.1);border:1px solid rgba(255,45,139,0.25);border-radius:var(--radius-md);text-align:center;">
+              <div style="font-size:0.78rem;color:var(--neon-pink);font-weight:700;margin-bottom:0.25rem;">🔥 SEATS FILLING FAST</div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Only <strong style="color:white;">8 spots</strong> left for next batch!</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="booking-modal-overlay">
+    <div class="modal booking-modal" id="booking-modal">
+      <button class="close-modal" onclick="closeBookingModal()" aria-label="Close booking">✕</button>
+
+      <div id="booking-step-1">
+        <h3>Book Your Adventure 🚀</h3>
+        <div class="booking-steps">
+          <div class="booking-step-dot active"></div>
+          <div class="booking-step-dot"></div>
+          <div class="booking-step-dot"></div>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem;">Step 1 of 3 – Personal Details</p>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" class="form-control" id="book-name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" class="form-control" id="book-email" placeholder="you@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number *</label>
+          <input type="tel" class="form-control" id="book-phone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:0.9rem;" onclick="nextBookingStep(2)">
+          Next →
+        </button>
+      </div>
+
+      <div id="booking-step-2" style="display:none;">
+        <h3>Trip Details 🗓️</h3>
+        <div class="booking-steps">
+          <div class="booking-step-dot done"></div>
+          <div class="booking-step-dot active"></div>
+          <div class="booking-step-dot"></div>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem;">Step 2 of 3 – Trip Preferences</p>
+
+        <div class="form-group">
+          <label>Select Package</label>
+          <select class="form-control" id="book-package">
+            <option value="deluxe">🏕️ Deluxe – ₹5,500/person</option>
+            <option value="3star" selected>⭐ 3 Star – ₹6,500/person</option>
+            <option value="4star">💎 4 Star – ₹7,500/person</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Travelers</label>
+          <select class="form-control" id="book-count">
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3 People</option>
+            <option>4 People</option>
+            <option>5+ People</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" class="form-control" id="book-date" />
+        </div>
+        <div class="form-group">
+          <label>Special Requests (optional)</label>
+          <input type="text" class="form-control" id="book-requests" placeholder="Dietary needs, medical info, etc." />
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="nextBookingStep(1)">← Back</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;" onclick="nextBookingStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <div id="booking-step-3" style="display:none;">
+        <h3>Confirm & Pay 💳</h3>
+        <div class="booking-steps">
+          <div class="booking-step-dot done"></div>
+          <div class="booking-step-dot done"></div>
+          <div class="booking-step-dot active"></div>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem;">Step 3 of 3 – Review & Confirm</p>
+
+        <div style="padding:1.25rem;background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);border-radius:var(--radius-md);margin-bottom:1.5rem;">
+          <div style="font-weight:700;margin-bottom:0.5rem;color:var(--tropical);">🎯 Booking Summary</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;color:var(--text-secondary);">
+            <div>🐯 Jim Corbett – 1N/2D</div>
+            <div>📦 Package: <strong id="summary-package" style="color:white;">3 Star</strong></div>
+            <div>👥 Travelers: <strong id="summary-count" style="color:white;">1 Person</strong></div>
+            <div>💰 Total: <strong id="summary-total" style="color:var(--sunset);font-size:1rem;">₹6,500</strong></div>
+          </div>
+        </div>
+
+        <div style="padding:1rem;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:var(--radius-md);font-size:0.82rem;color:var(--text-muted);margin-bottom:1.5rem;">
+          💡 Pay ₹1,000 advance to secure your seat. Balance to be paid 7 days before trip.
+        </div>
+
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-outline" style="flex:1;justify-content:center;" onclick="nextBookingStep(2)">← Back</button>
+          <button class="btn btn-primary" style="flex:2;justify-content:center;" onclick="confirmBooking()">✅ Confirm Booking</button>
+        </div>
+      </div>
+
+      <div id="booking-success" style="display:none;">
+        <div class="booking-success">
+          <div class="success-icon">🎉</div>
+          <h3>You're In!</h3>
+          <p>Your Jim Corbett adventure is confirmed! We'll WhatsApp you the details within 2 hours. Get ready for the wild! 🐯</p>
+          <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <button class="btn btn-primary" style="justify-content:center;" onclick="closeBookingModal()">🏠 Back to Trip</button>
+            <a href="dashboard.html" class="btn btn-outline" style="justify-content:center;">📊 View Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button class="close-lb" onclick="closeLightbox()" aria-label="Close image">✕</button>
+    <img id="lightbox-img" src="" alt="Gallery" />
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/trip.js"></script>
+</body>
+</html>

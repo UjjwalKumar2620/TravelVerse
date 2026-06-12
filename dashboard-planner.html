@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Your Journey – TravelVerse Dashboard</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div id="loading-screen"><div class="loader-logo">TravelVerse</div><div class="loader-bar"><div class="loader-bar-fill"></div></div><div class="loader-text">Loading planner...</div></div>
+  <div id="toast-container"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html">TravelVerse</a><p>TRAVELER DASHBOARD</p></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span> Dashboard</a>
+        <a href="dashboard-trips.html" class="sidebar-link"><span class="sidebar-icon">✈️</span> Trips<span class="sidebar-badge">1 Live</span></a>
+        <a href="dashboard-planner.html" class="sidebar-link active"><span class="sidebar-icon">🗺️</span> Plan Your Journey</a>
+        <div class="sidebar-section-label">History</div>
+        <a href="dashboard-past.html" class="sidebar-link"><span class="sidebar-icon">📸</span> Past Trips</a>
+        <div class="sidebar-section-label">Account</div>
+        <a href="dashboard-settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span> Settings</a>
+        <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🌐</span> Public Site</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">AS</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-user-name">Arjun Sharma</div><div class="sidebar-user-role">Explorer</div></div>
+        <div class="sidebar-logout" onclick="logoutUser()" title="Logout" role="button" tabindex="0">🚪</div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <main class="dashboard-main">
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <div class="dash-menu-btn" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+          <div class="page-title">Plan Your Journey ✈️</div>
+        </div>
+        <div class="dash-topbar-right">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+        </div>
+      </div>
+
+      <div class="dash-content">
+
+        <!-- Planner Intro -->
+        <div class="planner-intro reveal">
+          <h1>Plan Your <span class="text-gradient">Perfect Trip</span> ✈️</h1>
+          <p>Tell us where you want to go and we'll craft a personalized itinerary just for you. Fill in your preferences and let the magic happen!</p>
+        </div>
+
+        <!-- Planner Form -->
+        <div class="planner-form-card glass-card reveal">
+          <div class="planner-grid">
+
+            <div class="form-group">
+              <label for="plan-destination">🌍 Destination / Place</label>
+              <select class="form-control" id="plan-destination">
+                <option value="">Choose a destination...</option>
+                <option value="manali">Manali, Himachal Pradesh</option>
+                <option value="goa">Goa, Goa</option>
+                <option value="jaipur">Jaipur, Rajasthan</option>
+                <option value="shimla">Shimla, Himachal Pradesh</option>
+                <option value="rishikesh">Rishikesh, Uttarakhand</option>
+                <option value="ooty">Ooty, Tamil Nadu</option>
+                <option value="coorg">Coorg, Karnataka</option>
+                <option value="leh">Leh-Ladakh, J&K</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="plan-people">👥 Number of People</label>
+              <select class="form-control" id="plan-people">
+                <option>1 Person (Solo)</option>
+                <option>2 People (Couple)</option>
+                <option selected>3-5 People (Friends)</option>
+                <option>6-10 People (Group)</option>
+                <option>10+ People (Large Group)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="plan-days">📅 Number of Travel Days</label>
+              <select class="form-control" id="plan-days">
+                <option>1 Day (Day Trip)</option>
+                <option>2 Days / 1 Night</option>
+                <option selected>3 Days / 2 Nights</option>
+                <option>4 Days / 3 Nights</option>
+                <option>5 Days / 4 Nights</option>
+                <option>7 Days / 6 Nights</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="plan-budget">💰 Budget (per person)</label>
+              <select class="form-control" id="plan-budget">
+                <option>Budget (₹3,000 - ₹6,000)</option>
+                <option selected>Mid-range (₹6,000 - ₹12,000)</option>
+                <option>Premium (₹12,000 - ₹20,000)</option>
+                <option>Luxury (₹20,000+)</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label>🎭 Travel Type</label>
+              <div class="radio-group" id="travel-type-group">
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'travel-type-group')">Solo Explorer 🧘</button>
+                <button type="button" class="radio-pill selected" onclick="selectPill(this, 'travel-type-group')">Friends Squad 👯</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'travel-type-group')">Couple Getaway 💑</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'travel-type-group')">Family Trip 👨‍👩‍👧</button>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label>🗺️ Travel Style</label>
+              <div class="radio-group" id="plan-style-group">
+                <button type="button" class="radio-pill selected" onclick="selectPill(this, 'plan-style-group')">Suggest for Me ✨</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'plan-style-group')">I Have a Plan 📝</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>⚡ Adventure Level</label>
+              <div class="radio-group" id="adventure-group">
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'adventure-group')">Chill 😎</button>
+                <button type="button" class="radio-pill selected" onclick="selectPill(this, 'adventure-group')">Moderate 🏃</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'adventure-group')">Extreme 🔥</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>🏨 Hotel Preference</label>
+              <div class="radio-group" id="hotel-group">
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'hotel-group')">Hostel 🛏️</button>
+                <button type="button" class="radio-pill selected" onclick="selectPill(this, 'hotel-group')">3 Star 🌟</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'hotel-group')">4 Star ⭐</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'hotel-group')">Luxury 💎</button>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label>🍕 Food Preference</label>
+              <div class="radio-group" id="food-group">
+                <button type="button" class="radio-pill selected" onclick="selectPill(this, 'food-group')">Veg 🥗</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'food-group')">Non-Veg 🍖</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'food-group')">Both 🍽️</button>
+                <button type="button" class="radio-pill" onclick="selectPill(this, 'food-group')">Local Food Only 🌶️</button>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="generate-btn" onclick="generateItinerary()" id="generate-btn">
+            <span>✨</span> Generate My Itinerary
+          </button>
+        </div>
+
+        <!-- Itinerary Output -->
+        <div class="itinerary-output" id="itinerary-output">
+
+          <!-- Header -->
+          <div class="itinerary-header-card reveal">
+            <div class="badge badge-new" style="margin-bottom:1rem;">✨ AI-Generated Itinerary</div>
+            <h2 class="display-md" id="itin-title">Manali Adventure 🏔️</h2>
+            <p style="color:var(--text-secondary);margin-top:0.5rem;" id="itin-subtitle">3 Days / 2 Nights · Friends Group · Mid-range Budget</p>
+            <div class="itinerary-meta-row" id="itin-meta">
+              <span class="itinerary-meta-tag">📍 Manali, HP</span>
+              <span class="itinerary-meta-tag">👥 3-5 People</span>
+              <span class="itinerary-meta-tag">💰 Mid-range</span>
+              <span class="itinerary-meta-tag">⭐ 3 Star Hotels</span>
+              <span class="itinerary-meta-tag">🏃 Moderate Adventure</span>
+            </div>
+          </div>
+
+          <!-- Day Cards -->
+          <div class="itinerary-days-grid" id="itin-days-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Budget Summary -->
+          <div class="budget-card reveal">
+            <h3 class="display-md" style="letter-spacing:-0.5px;">Budget Breakdown 💰</h3>
+            <div class="budget-grid" id="budget-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Hotels -->
+          <div class="glass-card reveal" style="padding:2rem;border-radius:var(--radius-xl);margin-bottom:2rem;">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:1.25rem;">🏨 Hotel Recommendations</h3>
+            <div id="hotel-recs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Travel Tips -->
+          <div class="glass-card reveal" style="padding:2rem;border-radius:var(--radius-xl);background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(255,140,66,0.05));border:1px solid rgba(255,215,0,0.15);">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:1.25rem;">💡 Travel Tips</h3>
+            <div id="travel-tips" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.75rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;" class="reveal">
+            <button class="btn btn-primary" onclick="showToast('Itinerary saved! 🎉','success')">💾 Save Itinerary</button>
+            <button class="btn btn-outline" onclick="showToast('Sharing link copied! 🔗','success')">🔗 Share</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('itinerary-output').classList.remove('visible');window.scrollTo({top:0,behavior:'smooth'})">↩️ Plan Again</button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trips – TravelVerse Dashboard</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div id="loading-screen"><div class="loader-logo">TravelVerse</div><div class="loader-bar"><div class="loader-bar-fill"></div></div><div class="loader-text">Loading trips...</div></div>
+  <div id="toast-container"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html">TravelVerse</a><p>TRAVELER DASHBOARD</p></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span> Dashboard</a>
+        <a href="dashboard-trips.html" class="sidebar-link active"><span class="sidebar-icon">✈️</span> Trips<span class="sidebar-badge">1 Live</span></a>
+        <a href="dashboard-planner.html" class="sidebar-link"><span class="sidebar-icon">🗺️</span> Plan Your Journey</a>
+        <div class="sidebar-section-label">History</div>
+        <a href="dashboard-past.html" class="sidebar-link"><span class="sidebar-icon">📸</span> Past Trips</a>
+        <div class="sidebar-section-label">Account</div>
+        <a href="dashboard-settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span> Settings</a>
+        <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🌐</span> Public Site</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">AS</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-user-name">Arjun Sharma</div><div class="sidebar-user-role">Explorer</div></div>
+        <div class="sidebar-logout" onclick="logoutUser()" title="Logout" role="button" tabindex="0">🚪</div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <main class="dashboard-main">
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <div class="dash-menu-btn" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+          <div class="page-title">All Trips ✈️</div>
+        </div>
+        <div class="dash-topbar-right">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+        </div>
+      </div>
+
+      <div class="dash-content">
+
+        <!-- Live Trips -->
+        <div style="margin-bottom:3rem;">
+          <h2 class="trips-section-title reveal">
+            <span>🔴</span> Live Trips
+            <div class="badge badge-live" style="font-size:0.72rem;">Booking Open</div>
+          </h2>
+          <div class="trip-cards-grid">
+            <div class="dash-trip-card glass-card reveal">
+              <div class="trip-card-img">
+                <img src="assets/corbett_hero.png" alt="Jim Corbett" loading="lazy" />
+                <div class="trip-card-img-overlay"></div>
+                <div class="trip-card-badge"><div class="badge badge-live">🟢 Live</div></div>
+              </div>
+              <div class="trip-card-body">
+                <div class="trip-card-title">Jim Corbett 🐯</div>
+                <div class="trip-card-meta">
+                  <span class="trip-card-tag">📍 Delhi → Corbett</span>
+                  <span class="trip-card-tag">🌙 1N/2D</span>
+                  <span class="trip-card-tag">👥 Group</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.6;">
+                  Jeep Safari · Corbett Falls · Garjia Temple · DJ Night · Bonfire
+                </div>
+                <div class="trip-card-price-row">
+                  <div>
+                    <div class="trip-card-price">₹5,500</div>
+                    <div class="trip-card-price-label">starting / person</div>
+                  </div>
+                  <a href="trip-jim-corbett.html" class="btn btn-primary btn-sm">Book Now →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coming Soon Trips -->
+        <div>
+          <h2 class="trips-section-title reveal">
+            <span>⏳</span> Coming Soon
+          </h2>
+          <div class="trip-cards-grid">
+
+            <div class="dash-trip-card glass-card disabled reveal stagger-1" style="position:relative;">
+              <div class="trip-card-img">
+                <img src="assets/mcleodganj_hero.png" alt="McLeodganj" loading="lazy" />
+                <div class="trip-card-img-overlay"></div>
+              </div>
+              <div class="trip-card-body">
+                <div class="trip-card-title">McLeodganj 🏔️</div>
+                <div class="trip-card-meta">
+                  <span class="trip-card-tag">📍 Delhi → Dharamshala</span>
+                  <span class="trip-card-tag">🌙 2N/3D</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">
+                  Monasteries · Dharamkot · Café hopping · Sunrise hike
+                </div>
+                <div class="trip-card-price-row">
+                  <div>
+                    <div class="trip-card-price" style="color:var(--text-muted);-webkit-text-fill-color:var(--text-muted);">TBA</div>
+                    <div class="trip-card-price-label">price coming soon</div>
+                  </div>
+                  <div class="badge badge-soon">⏳ Soon</div>
+                </div>
+              </div>
+              <div class="coming-soon-card-overlay">
+                <div class="badge badge-soon" style="font-size:0.85rem;padding:0.5rem 1.25rem;">🔒 Coming Soon</div>
+                <h4>McLeodganj 🏔️</h4>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Stay tuned for details!</p>
+              </div>
+            </div>
+
+            <div class="dash-trip-card glass-card disabled reveal stagger-2" style="position:relative;">
+              <div class="trip-card-img">
+                <img src="assets/shimla_hero.png" alt="Shimla" loading="lazy" />
+                <div class="trip-card-img-overlay"></div>
+              </div>
+              <div class="trip-card-body">
+                <div class="trip-card-title">Shimla ❄️</div>
+                <div class="trip-card-meta">
+                  <span class="trip-card-tag">📍 Delhi → Shimla</span>
+                  <span class="trip-card-tag">🌙 2N/3D</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">
+                  Mall Road · Kufri Snow · Ice skating · Colonial architecture
+                </div>
+                <div class="trip-card-price-row">
+                  <div>
+                    <div class="trip-card-price" style="color:var(--text-muted);-webkit-text-fill-color:var(--text-muted);">TBA</div>
+                    <div class="trip-card-price-label">price coming soon</div>
+                  </div>
+                  <div class="badge badge-soon">⏳ Soon</div>
+                </div>
+              </div>
+              <div class="coming-soon-card-overlay">
+                <div class="badge badge-soon" style="font-size:0.85rem;padding:0.5rem 1.25rem;">🔒 Coming Soon</div>
+                <h4>Shimla ❄️</h4>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Snow adventures loading...</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

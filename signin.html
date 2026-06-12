@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – TravelVerse</title>
+  <meta name="description" content="Create your TravelVerse account and start exploring amazing adventures." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">TravelVerse</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Almost there...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <div class="auth-page page-transition">
+
+    <!-- Left Visual -->
+    <div class="auth-visual">
+      <div class="auth-float">✈️</div>
+      <div class="auth-float">🌍</div>
+      <div class="auth-float">🧭</div>
+      <div class="auth-visual-content">
+        <a href="index.html" class="auth-logo">TravelVerse</a>
+        <div class="auth-visual-headline">
+          <h2>Start Your <span style="background:linear-gradient(135deg,#FF6B35,#FF2D8B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Adventure</span> Today</h2>
+          <p>Join thousands of young travelers exploring India's most beautiful destinations. Safe, affordable, unforgettable.</p>
+        </div>
+        <div class="auth-visual-stats">
+          <div class="auth-stat">
+            <div class="auth-stat-num">2K+</div>
+            <div class="auth-stat-label">Travelers</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">50+</div>
+            <div class="auth-stat-label">Trips Done</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">4.9★</div>
+            <div class="auth-stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+        <h1>Create Account ✨</h1>
+        <p class="auth-subtitle">Already have an account? <a href="login.html">Log In</a></p>
+
+        <!-- Google Sign In -->
+        <button class="google-btn" onclick="mockGoogleAuth()" id="google-signin-btn">
+          <div class="google-icon">G</div>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider">or sign up with email</div>
+
+        <form id="signin-form" onsubmit="handleSignIn(event)" novalidate>
+
+          <div class="form-group">
+            <label for="signin-name">Full Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="signin-name" class="form-control" placeholder="Arjun Sharma" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signin-phone">Mobile Number</label>
+            <div class="input-wrapper">
+              <input type="tel" id="signin-phone" class="form-control" placeholder="+91 98765 43210" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signin-email">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="signin-email" class="form-control" placeholder="you@email.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" id="signin-submit-btn">
+            Join TravelVerse 🚀
+          </button>
+
+        </form>
+
+        <p class="auth-terms">
+          By creating an account, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
